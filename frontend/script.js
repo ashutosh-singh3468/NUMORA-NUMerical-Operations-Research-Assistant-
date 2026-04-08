@@ -8,7 +8,10 @@ const calcResult = document.getElementById("calcResult");
 const analyzeResult = document.getElementById("analyzeResult");
 const tableResult = document.getElementById("tableResult");
 
-// Switch tabs
+const calcLogic = document.getElementById("calcLogic");
+const analyzeLogic = document.getElementById("analyzeLogic");
+const tableLogic = document.getElementById("tableLogic");
+
 for (const btn of tabButtons) {
   btn.addEventListener("click", () => {
     tabButtons.forEach((b) => b.classList.remove("active"));
@@ -37,6 +40,18 @@ function getNumber(id) {
   return Number(value);
 }
 
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function animateLines(element, lines) {
+  element.textContent = "";
+  for (const line of lines) {
+    element.textContent += `${line}\n`;
+    await wait(420);
+  }
+}
+
 async function callApi(endpoint, body) {
   showLoader(true);
   try {
@@ -58,7 +73,15 @@ async function callApi(endpoint, body) {
   }
 }
 
-// Calculator buttons
+function getOperationSymbol(op) {
+  return {
+    add: "+",
+    sub: "-",
+    mul: "×",
+    div: "÷",
+  }[op] || "?";
+}
+
 for (const btn of document.querySelectorAll(".actions-row .action-btn")) {
   btn.addEventListener("click", async () => {
     const num1 = getNumber("calcNum1");
@@ -66,32 +89,57 @@ for (const btn of document.querySelectorAll(".actions-row .action-btn")) {
 
     if (num1 === null || num2 === null || Number.isNaN(num1) || Number.isNaN(num2)) {
       setResult(calcResult, "Please enter valid numbers.", true);
+      calcLogic.textContent = "Step 1: Enter both numbers first.\nStep 2: Click any operation button.";
       return;
     }
 
+    const symbol = getOperationSymbol(btn.dataset.op);
+    const lines = [
+      `Step 1: Read inputs a = ${num1}, b = ${num2}.`,
+      `Step 2: Apply operation a ${symbol} b.`,
+      "Step 3: Send values to backend for verified result.",
+      "Step 4: Display final result in the output box.",
+    ];
+
     try {
-      const data = await callApi("/calculate", {
+      const dataPromise = callApi("/calculate", {
         operation: btn.dataset.op,
         num1,
         num2,
       });
+
+      await animateLines(calcLogic, lines);
+      const data = await dataPromise;
       setResult(calcResult, `Result: ${data.result}`);
+      calcLogic.textContent += `Step 5: Computed result = ${data.result}.`;
     } catch (err) {
       setResult(calcResult, err.message, true);
+      calcLogic.textContent += "\nError Step: Operation failed. Check input and try again.";
     }
   });
 }
 
-// Analyzer
 document.getElementById("analyzeBtn").addEventListener("click", async () => {
   const num = getNumber("analyzeNum");
   if (num === null || Number.isNaN(num)) {
     setResult(analyzeResult, "Please enter a valid number.", true);
+    analyzeLogic.textContent = "Step 1: Enter a valid integer.\nStep 2: Click Analyze Number.";
     return;
   }
 
+  const lines = [
+    `Step 1: Start with n = ${num}.`,
+    "Step 2: Check prime condition.",
+    "Step 3: Check even/odd type.",
+    "Step 4: Reverse digits, sum digits, and palindrome check.",
+    "Step 5: Show all observations clearly.",
+  ];
+
   try {
-    const data = await callApi("/analyze", { num });
+    const dataPromise = callApi("/analyze", { num });
+    await animateLines(analyzeLogic, lines);
+    const data = await dataPromise;
+
     const text = [
       `Number: ${data.number}`,
       `Prime: ${data.prime}`,
@@ -104,21 +152,34 @@ document.getElementById("analyzeBtn").addEventListener("click", async () => {
     setResult(analyzeResult, text);
   } catch (err) {
     setResult(analyzeResult, err.message, true);
+    analyzeLogic.textContent += "\nError Step: Analysis failed. Please retry.";
   }
 });
 
-// Table generator
 document.getElementById("tableBtn").addEventListener("click", async () => {
   const num = getNumber("tableNum");
   if (num === null || Number.isNaN(num)) {
     setResult(tableResult, "Please enter a valid number.", true);
+    tableLogic.textContent = "Step 1: Enter a number.\nStep 2: Click Generate Table.";
     return;
   }
 
+  const lines = [
+    `Step 1: Set base number n = ${num}.`,
+    "Step 2: Loop i from 1 to 10.",
+    "Step 3: Compute n × i for each line.",
+    "Step 4: Print table line by line.",
+  ];
+
   try {
-    const data = await callApi("/table", { num });
+    const dataPromise = callApi("/table", { num });
+    await animateLines(tableLogic, lines);
+    const data = await dataPromise;
+
     setResult(tableResult, data.table.join("\n"));
+    tableLogic.textContent += "Step 5: Table generated successfully.";
   } catch (err) {
     setResult(tableResult, err.message, true);
+    tableLogic.textContent += "\nError Step: Could not generate table.";
   }
 });

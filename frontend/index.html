@@ -3,15 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NUMORA · Study Console</title>
+
   <title>NUMORA · Numerical Operations Workbench</title>
+ main
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="background-glow"></div>
 
   <header class="app-header">
+
+    <h1>NUMORA · Study Console</h1>
+    <p>Black & white interface with step-by-step logic for learning every operation.</p>
+
     <h1>NUMORA · Numerical Operations Workbench</h1>
     <p>A focused, developer-style interface for fast numeric operations and analysis</p>
+ main
   </header>
 
   <main class="dashboard-card">
@@ -40,6 +49,7 @@
         <button class="action-btn" data-op="div">Divide</button>
       </div>
       <div class="result-card" id="calcResult">Result will appear here.</div>
+      <div class="logic-card" id="calcLogic">Logic steps will appear here line by line.</div>
     </section>
 
     <section id="analyzer" class="tab-panel">
@@ -50,6 +60,7 @@
       </div>
       <button id="analyzeBtn" class="action-btn wide">Analyze Number</button>
       <div class="result-card" id="analyzeResult">Analysis result will appear here.</div>
+      <div class="logic-card" id="analyzeLogic">Logic steps will appear here line by line.</div>
     </section>
 
     <section id="table" class="tab-panel">
@@ -60,6 +71,7 @@
       </div>
       <button id="tableBtn" class="action-btn wide">Generate Table</button>
       <div class="result-card" id="tableResult">Table will appear here.</div>
+      <div class="logic-card" id="tableLogic">Logic steps will appear here line by line.</div>
     </section>
   </main>
 
