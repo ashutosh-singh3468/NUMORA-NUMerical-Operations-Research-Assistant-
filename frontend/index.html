@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Utility Number Analyzer Web App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="app-header">
+    <h1>Multi-Utility Number Analyzer Web App</h1>
+    <p>Explore Calculator, Number Analyzer, and Table Generator with C + Node.js + JS</p>
+  </header>
+
+  <main class="dashboard-card">
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-target="calculator">Calculator</button>
+      <button class="tab-btn" data-target="analyzer">Number Analyzer</button>
+      <button class="tab-btn" data-target="table">Table Generator</button>
+    </nav>
+
+    <section id="calculator" class="tab-panel active">
+      <h2>Calculator</h2>
+      <div class="grid-2">
+        <div class="input-group">
+          <label for="calcNum1">First Number</label>
+          <input id="calcNum1" type="number" placeholder="Enter first number" />
+        </div>
+        <div class="input-group">
+          <label for="calcNum2">Second Number</label>
+          <input id="calcNum2" type="number" placeholder="Enter second number" />
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="action-btn" data-op="add">Add</button>
+        <button class="action-btn" data-op="sub">Subtract</button>
+        <button class="action-btn" data-op="mul">Multiply</button>
+        <button class="action-btn" data-op="div">Divide</button>
+      </div>
+      <div class="result-card" id="calcResult">Result will appear here.</div>
+    </section>
+
+    <section id="analyzer" class="tab-panel">
+      <h2>Number Analyzer (C Logic)</h2>
+      <div class="input-group">
+        <label for="analyzeNum">Number</label>
+        <input id="analyzeNum" type="number" placeholder="Enter a number" />
+      </div>
+      <button id="analyzeBtn" class="action-btn wide">Analyze Number</button>
+      <div class="result-card" id="analyzeResult">Analysis result will appear here.</div>
+    </section>
+
+    <section id="table" class="tab-panel">
+      <h2>Table Generator</h2>
+      <div class="input-group">
+        <label for="tableNum">Number</label>
+        <input id="tableNum" type="number" placeholder="Enter a number" />
+      </div>
+      <button id="tableBtn" class="action-btn wide">Generate Table</button>
+      <div class="result-card" id="tableResult">Table will appear here.</div>
+    </section>
+  </main>
+
+  <div id="loader" class="loader hidden">Loading...</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
