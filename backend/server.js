@@ -1,11 +1,29 @@
 const express = require("express");
 const cors = require("cors");
 const { execFile } = require("child_process");
+const { existsSync } = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 
 const app = express();
 const PORT = 3000;
+const cProgramSource = path.join(__dirname, "..", "c-program", "program.c");
 const cExecutable = path.join(__dirname, "..", "c-program", "program");
+
+function ensureCExecutable() {
+  const compile = spawnSync(
+    "gcc",
+    [cProgramSource, "-O2", "-lm", "-o", cExecutable],
+    { encoding: "utf8" }
+  );
+
+  if (compile.status !== 0 || !existsSync(cExecutable)) {
+    const errorOutput = (compile.stderr || compile.stdout || "Compilation failed").trim();
+    throw new Error(`Unable to compile analyzer backend binary: ${errorOutput}`);
+  }
+}
+
+ensureCExecutable();
 
 app.use(cors());
 app.use(express.json());
