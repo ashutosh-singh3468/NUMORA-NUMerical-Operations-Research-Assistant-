@@ -1,4 +1,5 @@
 :root {
+
   --bg: #050505;
   --panel: #0c0c0c;
   --border: #252525;
@@ -8,6 +9,19 @@
   --green-strong: #7ff58a;
   --danger: #ff9a9a;
   --success: #95ff9f;
+
+  --bg: #0b1020;
+  --bg-elevated: #121a30;
+  --panel: #111a2e;
+  --border: #2a3a60;
+  --text: #e6edf8;
+  --muted: #9fb0cf;
+  --accent: #3b82f6;
+  --accent-2: #60a5fa;
+  --danger: #f87171;
+  --success: #34d399;
+  --shadow: 0 16px 34px rgba(2, 8, 23, 0.45);
+ main
 }
 
 * {
@@ -17,10 +31,22 @@
 }
 
 body {
+
   font-family: "Segoe UI", Arial, sans-serif;
   color: var(--text);
   min-height: 100vh;
   padding: clamp(12px, 2vw, 24px);
+
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background:
+    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    var(--bg);
+  background-size: 32px 32px, 32px 32px, cover;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+ main
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,13 +58,19 @@ body {
   inset: 0;
   pointer-events: none;
   background:
+
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 28px 28px;
+
+    radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 84%, rgba(96, 165, 250, 0.08), transparent 32%);
+ main
 }
 
 .app-header {
   text-align: center;
+
   margin-bottom: 16px;
   width: min(980px, 100%);
 }
@@ -46,11 +78,21 @@ body {
 .app-header h1 {
   font-size: clamp(1.2rem, 3.2vw, 2rem);
   font-family: "JetBrains Mono", "Fira Code", monospace;
+
+  margin-bottom: 18px;
+  max-width: 900px;
+}
+
+.app-header h1 {
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  letter-spacing: 0.02em;
+main
 }
 
 .app-header p {
   color: var(--muted);
   margin-top: 8px;
+
   font-size: clamp(0.86rem, 2.1vw, 1rem);
 }
 
@@ -60,12 +102,26 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: clamp(14px, 2vw, 24px);
+
+  font-size: 0.95rem;
+}
+
+.dashboard-card {
+  width: 100%;
+  max-width: 920px;
+  background: linear-gradient(180deg, rgba(18, 26, 48, 0.96), rgba(12, 18, 34, 0.98));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+ main
 }
 
 .tab-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+
   margin-bottom: 18px;
 }
 
@@ -77,26 +133,70 @@ body {
   color: var(--text);
   cursor: pointer;
   font-family: "JetBrains Mono", monospace;
+
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(159, 176, 207, 0.2);
 }
 
-.tab-btn:hover,
+.tab-btn {
+  border: 1px solid #31486d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #172541;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.88rem;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  border-color: #4f74ad;
+ main
+}
+
 .tab-btn.active {
+
   border-color: var(--green);
   color: var(--green);
+
+  background: #1d3762;
+  border-color: var(--accent-2);
+  color: #dbeafe;
+ main
 }
 
 .tab-panel {
   display: none;
+
+
+  animation: slideIn 0.24s ease;
+ main
 }
 
 .tab-panel.active {
   display: block;
 }
 
+
 h2 {
   margin-bottom: 14px;
   font-size: 1.03rem;
   font-family: "JetBrains Mono", monospace;
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  color: #dbeafe;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+ main
 }
 
 .grid-2 {
@@ -112,6 +212,7 @@ h2 {
 }
 
 label {
+
   color: var(--muted);
   margin-bottom: 6px;
   font-size: 0.88rem;
@@ -130,6 +231,27 @@ input:focus {
   border-color: var(--green);
   outline: none;
   box-shadow: 0 0 0 2px rgba(149, 255, 159, 0.18);
+
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+input {
+  border: 1px solid #334569;
+  border-radius: 8px;
+  background: #0f172b;
+  color: var(--text);
+  padding: 11px;
+  outline: none;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+ main
 }
 
 .actions-row {
@@ -140,6 +262,7 @@ input:focus {
 }
 
 .action-btn {
+
   border: 1px solid var(--green);
   border-radius: 8px;
   padding: 10px 12px;
@@ -152,6 +275,25 @@ input:focus {
 
 .action-btn:hover {
   background: var(--green-strong);
+
+  border: 1px solid #365b93;
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: #1a335b;
+  color: #e0ebff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  background: #204174;
+}
+
+.action-btn:active {
+  transform: translateY(0);
+ main
 }
 
 .action-btn.wide {
@@ -159,12 +301,20 @@ input:focus {
   margin-bottom: 14px;
 }
 
+
 .result-card,
 .logic-card {
   background: var(--panel);
   border: 1px solid #303030;
   border-radius: 8px;
   padding: 12px;
+
+.result-card {
+  background: var(--panel);
+  border: 1px solid rgba(159, 176, 207, 0.3);
+  border-radius: 10px;
+  padding: 14px;
+ main
   white-space: pre-wrap;
   line-height: 1.5;
   font-family: "JetBrains Mono", monospace;
@@ -173,6 +323,8 @@ input:focus {
 
 .result-card {
   min-height: 60px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.9rem;
 }
 
 .logic-card {
@@ -183,6 +335,7 @@ input:focus {
 
 .loader {
   position: fixed;
+
   right: 14px;
   bottom: 14px;
   border: 1px solid var(--green);
@@ -191,15 +344,37 @@ input:focus {
   border-radius: 8px;
   padding: 8px 12px;
   font-family: "JetBrains Mono", monospace;
+
+  bottom: 22px;
+  right: 22px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #dbeafe;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  animation: blink 1s infinite;
+ main
 }
 
 .hidden {
   display: none;
 }
 
+
 .error {
   border-color: var(--danger) !important;
   color: var(--danger);
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.error {
+  border-color: var(--danger) !important;
+  color: #fecaca;
+ main
 }
 
 .success {
