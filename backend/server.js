@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-const { exec } = require("child_process");
+const { execFile } = require("child_process");
 const path = require("path");
 
 const app = express();
@@ -11,9 +11,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "frontend")));
 
-function execCommand(command) {
+function runCProgram(args) {
   return new Promise((resolve, reject) => {
-    exec(command, (error, stdout, stderr) => {
+    execFile(cExecutable, args, (error, stdout, stderr) => {
       if (error) {
         reject(new Error(stderr || stdout || error.message));
         return;
@@ -31,8 +31,7 @@ app.post("/calculate", async (req, res) => {
   }
 
   try {
-    const command = `${cExecutable} calc ${operation} ${num1} ${num2}`;
-    const output = await execCommand(command);
+    const output = await runCProgram(["calc", operation, String(num1), String(num2)]);
 
     if (output.startsWith("ERROR|")) {
       return res.status(400).json({ error: output.split("|")[1] });
@@ -47,33 +46,29 @@ app.post("/calculate", async (req, res) => {
 });
 
 app.post("/analyze", async (req, res) => {
-  const { num } = req.body;
+  const { type, operation, input, secondInput } = req.body;
 
-  if (typeof num !== "number") {
-    return res.status(400).json({ error: "num is required." });
+  if (!["number", "string"].includes(type) || !operation || typeof input !== "string") {
+    return res.status(400).json({ error: "type, operation and input are required." });
   }
 
   try {
-    const command = `${cExecutable} analyze ${num}`;
-    const output = await execCommand(command);
+    const args = type === "number"
+      ? ["numcheck", operation, input]
+      : ["strcheck", operation, input, secondInput || ""];
+
+    const output = await runCProgram(args);
 
     if (output.startsWith("ERROR|")) {
       return res.status(400).json({ error: output.split("|")[1] });
     }
 
-    const [tag, number, prime, evenOdd, reverse, sumDigits, palindrome] = output.split("|");
+    const [tag, ...rest] = output.split("|");
     if (tag !== "ANALYZE") {
       return res.status(500).json({ error: "Unexpected analyzer output." });
     }
 
-    return res.json({
-      number: Number(number),
-      prime,
-      evenOdd,
-      reverse: Number(reverse),
-      sumDigits: Number(sumDigits),
-      palindrome,
-    });
+    return res.json({ resultText: rest.join("\n") });
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }
@@ -87,8 +82,7 @@ app.post("/table", async (req, res) => {
   }
 
   try {
-    const command = `${cExecutable} table ${num}`;
-    const output = await execCommand(command);
+    const output = await runCProgram(["table", String(num)]);
 
     if (output.startsWith("ERROR|")) {
       return res.status(400).json({ error: output.split("|")[1] });
