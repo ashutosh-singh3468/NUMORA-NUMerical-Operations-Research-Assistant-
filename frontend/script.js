@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3000";
+const API_BASE = "/"; 
 
 const loader = document.getElementById("loader");
 const tabButtons = document.querySelectorAll(".tab-btn");
@@ -28,15 +28,13 @@ function showLoader(show) {
 
 function setResult(element, text, isError = false) {
   element.textContent = text;
-  element.classList.toggle("error", isError);
-  element.classList.toggle("success", !isError);
+  if (isError) element.classList.add("error");
+  else element.classList.remove("error");
 }
 
 function getNumber(id) {
   const value = document.getElementById(id).value;
-  if (value.trim() === "") {
-    return null;
-  }
+  if (value.trim() === "") return null;
   return Number(value);
 }
 
@@ -45,19 +43,22 @@ function wait(ms) {
 }
 
 async function animateLines(element, lines) {
-  element.textContent = "";
+  element.innerHTML = "";
   for (const line of lines) {
-    element.textContent += `${line}\n`;
-    await wait(420);
+    const span = document.createElement('span');
+    span.innerHTML = line.replace(/\/\/.*$/gm, '<span class="comment-highlight">$&</span>');
+    element.appendChild(span);
+    span.outerHTML += '\\n<br>';
+    await wait(800);
   }
 }
 
 async function callApi(endpoint, body) {
   showLoader(true);
   try {
-    const res = await fetch(`${API_BASE}${endpoint}`, {
+    const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify(body),
     });
 
@@ -73,14 +74,64 @@ async function callApi(endpoint, body) {
   }
 }
 
-function getOperationSymbol(op) {
-  return {
-    add: "+",
-    sub: "-",
-    mul: "×",
-    div: "÷",
-  }[op] || "?";
-}
+// Simple full main() C examples
+const simpleCLogic = {
+  add: (a, b) => [
+    `#include <stdio.h>`,
+    `int main() {`,
+    `    int a = ${a}, b = ${b}; // Input values`,
+    `    int result = a + b; // Addition logic`,
+    `    printf("Addition: %d\\n", result);`,
+    `    return 0;`,
+    `}`
+  ],
+  sub: (a, b) => [
+    `#include <stdio.h>`,
+    `int main() {`,
+    `    int a = ${a}, b = ${b};`,
+    `    int result = a - b; // Subtraction logic`,
+    `    printf("Subtraction: %d\\n", result);`,
+    `    return 0;`,
+    `}`
+  ],
+  mul: (a, b) => [
+    `#include <stdio.h>`,
+    `int main() {`,
+    `    int a = ${a}, b = ${b};`,
+    `    int result = a * b; // Multiplication logic`,
+    `    printf("Multiplication: %d\\n", result);`,
+    `    return 0;`,
+    `}`
+  ],
+  div: (a, b) => b === 0 ? 
+    [`#include <stdio.h>`, `int main() {`, `    // Division by zero error`, `    printf("Error: Cannot divide by zero!\\n");`, `    return 0;`, `}`] :
+    [`#include <stdio.h>`, `int main() {`, `    int a = ${a}, b = ${b};`, `    int result = a / b; // Division logic`, `    printf("Division: %d\\n", result);`, `    return 0;`, `}`],
+  analyze: (num) => [
+    `#include <stdio.h>`,
+    `#include <math.h>`,
+    `int main() {`,
+    `    int n = ${num}; // Input number`,
+    `    // Check prime`,
+    `    int isPrime = (n > 1); for(int i=2; i*i<=n; i++) if(n%i==0) isPrime=0;`,
+    `    // Even/Odd`,
+    `    char* type = (n%2==0)? "Even":"Odd";`,
+    `    // Reverse & Sum digits`,
+    `    int temp=n, rev=0, sum=0; while(temp>0){ rev=rev*10+temp%10; sum+=temp%10; temp/=10; }`,
+    `    printf("Prime:%s Type:%s Rev:%d Sum:%d\\n", isPrime?"Yes":"No", type, rev, sum);`,
+    `    return 0;`,
+    `}`
+  ],
+  table: (num) => [
+    `#include <stdio.h>`,
+    `int main() {`,
+    `    int n = ${num}; // Input for table`,
+    `    for(int i=1; i<=10; i++) { // Loop 1 to 10`,
+    `        printf("%d x %d = %d\\n", n, i, n*i);`,
+    `    }`,
+    `    return 0;`,
+    `}`
+  ]
+};
 
 for (const btn of document.querySelectorAll(".actions-row .action-btn")) {
   btn.addEventListener("click", async () => {
@@ -89,32 +140,22 @@ for (const btn of document.querySelectorAll(".actions-row .action-btn")) {
 
     if (num1 === null || num2 === null || Number.isNaN(num1) || Number.isNaN(num2)) {
       setResult(calcResult, "Please enter valid numbers.", true);
-      calcLogic.textContent = "Step 1: Enter both numbers first.\nStep 2: Click any operation button.";
+      calcLogic.innerHTML = '<span class="comment-highlight">/* Error: No inputs - use scanf("%d %d", &a, &b); */</span>';
       return;
     }
 
-    const symbol = getOperationSymbol(btn.dataset.op);
-    const lines = [
-      `Step 1: Read inputs a = ${num1}, b = ${num2}.`,
-      `Step 2: Apply operation a ${symbol} b.`,
-      "Step 3: Send values to backend for verified result.",
-      "Step 4: Display final result in the output box.",
-    ];
+    const op = btn.dataset.op;
+    const lines = simpleCLogic[op](num1, num2);
 
     try {
-      const dataPromise = callApi("/calculate", {
-        operation: btn.dataset.op,
-        num1,
-        num2,
-      });
-
+      const dataPromise = callApi("/calculate", { operation: op, num1, num2 });
       await animateLines(calcLogic, lines);
       const data = await dataPromise;
       setResult(calcResult, `Result: ${data.result}`);
-      calcLogic.textContent += `Step 5: Computed result = ${data.result}.`;
+      calcLogic.innerHTML += '<br><span class="comment-highlight">/* Backend executed C & returned result */</span>';
     } catch (err) {
-      setResult(calcResult, err.message, true);
-      calcLogic.textContent += "\nError Step: Operation failed. Check input and try again.";
+      setResult(calcResult, `Error: ${err.message}`, true);
+      calcLogic.innerHTML += '<br><span class="comment-highlight">/* C program error occurred */</span>';
     }
   });
 }
@@ -122,64 +163,41 @@ for (const btn of document.querySelectorAll(".actions-row .action-btn")) {
 document.getElementById("analyzeBtn").addEventListener("click", async () => {
   const num = getNumber("analyzeNum");
   if (num === null || Number.isNaN(num)) {
-    setResult(analyzeResult, "Please enter a valid number.", true);
-    analyzeLogic.textContent = "Step 1: Enter a valid integer.\nStep 2: Click Analyze Number.";
+    setResult(analyzeResult, "Please enter a number.", true);
+    analyzeLogic.innerHTML = '<span class="comment-highlight">/* Error: scanf("%d", &n); needed */</span>';
     return;
   }
 
-  const lines = [
-    `Step 1: Start with n = ${num}.`,
-    "Step 2: Check prime condition.",
-    "Step 3: Check even/odd type.",
-    "Step 4: Reverse digits, sum digits, and palindrome check.",
-    "Step 5: Show all observations clearly.",
-  ];
+  const lines = simpleCLogic.analyze(num);
 
   try {
     const dataPromise = callApi("/analyze", { num });
     await animateLines(analyzeLogic, lines);
     const data = await dataPromise;
 
-    const text = [
-      `Number: ${data.number}`,
-      `Prime: ${data.prime}`,
-      `Type: ${data.evenOdd}`,
-      `Reverse: ${data.reverse}`,
-      `Sum of digits: ${data.sumDigits}`,
-      `Palindrome: ${data.palindrome}`,
-    ].join("\n");
-
+    const text = `Prime: ${data.prime}\\nType: ${data.evenOdd}\\nReverse: ${data.reverse}\\nSum: ${data.sumDigits}\\nPalindrome: ${data.palindrome}`;
     setResult(analyzeResult, text);
   } catch (err) {
-    setResult(analyzeResult, err.message, true);
-    analyzeLogic.textContent += "\nError Step: Analysis failed. Please retry.";
+    setResult(analyzeResult, `Error: ${err.message}`, true);
   }
 });
 
 document.getElementById("tableBtn").addEventListener("click", async () => {
   const num = getNumber("tableNum");
   if (num === null || Number.isNaN(num)) {
-    setResult(tableResult, "Please enter a valid number.", true);
-    tableLogic.textContent = "Step 1: Enter a number.\nStep 2: Click Generate Table.";
+    setResult(tableResult, "Please enter a number.", true);
+    tableLogic.innerHTML = '<span class="comment-highlight">/* Error: scanf("%d", &n); */</span>';
     return;
   }
 
-  const lines = [
-    `Step 1: Set base number n = ${num}.`,
-    "Step 2: Loop i from 1 to 10.",
-    "Step 3: Compute n × i for each line.",
-    "Step 4: Print table line by line.",
-  ];
+  const lines = simpleCLogic.table(num);
 
   try {
     const dataPromise = callApi("/table", { num });
     await animateLines(tableLogic, lines);
     const data = await dataPromise;
-
-    setResult(tableResult, data.table.join("\n"));
-    tableLogic.textContent += "Step 5: Table generated successfully.";
+    setResult(tableResult, data.table.join("\\n"));
   } catch (err) {
-    setResult(tableResult, err.message, true);
-    tableLogic.textContent += "\nError Step: Could not generate table.";
+    setResult(tableResult, `Error: ${err.message}`, true);
   }
 });

@@ -3,79 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>NUMORA · Study Console</title>
-
   <title>NUMORA · Numerical Operations Workbench</title>
- main
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="background-glow"></div>
+  <main class="main-container">
+    <header class="app-header">
+      <h1>NUMORA</h1>
+      <p>NUMORA-NUMerical-Operations-Research-Assistant-</p>
+    </header>
 
-  <header class="app-header">
+    <div class="dashboard-card">
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-target="calculator">Calculator</button>
+        <button class="tab-btn" data-target="analyzer">Analyzer</button>
+        <button class="tab-btn" data-target="table">Table</button>
+      </nav>
 
-    <h1>NUMORA · Study Console</h1>
-    <p>Black & white interface with step-by-step logic for learning every operation.</p>
-
-    <h1>NUMORA · Numerical Operations Workbench</h1>
-    <p>A focused, developer-style interface for fast numeric operations and analysis</p>
- main
-  </header>
-
-  <main class="dashboard-card">
-    <nav class="tab-nav">
-      <button class="tab-btn active" data-target="calculator">Calculator</button>
-      <button class="tab-btn" data-target="analyzer">Number Analyzer</button>
-      <button class="tab-btn" data-target="table">Table Generator</button>
-    </nav>
-
-    <section id="calculator" class="tab-panel active">
-      <h2>Calculator</h2>
-      <div class="grid-2">
-        <div class="input-group">
-          <label for="calcNum1">First Number</label>
-          <input id="calcNum1" type="number" placeholder="Enter first number" />
+      <section id="calculator" class="tab-panel active">
+        <h2>Calculator</h2>
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="calcNum1">First Number</label>
+            <input id="calcNum1" type="number" placeholder="Enter number" />
+          </div>
+          <div class="input-group">
+            <label for="calcNum2">Second Number</label>
+            <input id="calcNum2" type="number" placeholder="Enter number" />
+          </div>
         </div>
-        <div class="input-group">
-          <label for="calcNum2">Second Number</label>
-          <input id="calcNum2" type="number" placeholder="Enter second number" />
+        <div class="actions-row">
+          <button class="action-btn" data-op="add">+</button>
+          <button class="action-btn" data-op="sub">-</button>
+          <button class="action-btn" data-op="mul">×</button>
+          <button class="action-btn" data-op="div">÷</button>
         </div>
-      </div>
-      <div class="actions-row">
-        <button class="action-btn" data-op="add">Add</button>
-        <button class="action-btn" data-op="sub">Subtract</button>
-        <button class="action-btn" data-op="mul">Multiply</button>
-        <button class="action-btn" data-op="div">Divide</button>
-      </div>
-      <div class="result-card" id="calcResult">Result will appear here.</div>
-      <div class="logic-card" id="calcLogic">Logic steps will appear here line by line.</div>
-    </section>
+        <div class="result-card" id="calcResult">Result appears here</div>
+        <div class="logic-card" id="calcLogic">Logic steps appear here</div>
+      </section>
 
-    <section id="analyzer" class="tab-panel">
-      <h2>Number Analyzer (C Logic)</h2>
-      <div class="input-group">
-        <label for="analyzeNum">Number</label>
-        <input id="analyzeNum" type="number" placeholder="Enter a number" />
-      </div>
-      <button id="analyzeBtn" class="action-btn wide">Analyze Number</button>
-      <div class="result-card" id="analyzeResult">Analysis result will appear here.</div>
-      <div class="logic-card" id="analyzeLogic">Logic steps will appear here line by line.</div>
-    </section>
+      <section id="analyzer" class="tab-panel">
+        <h2>Number Analyzer</h2>
+        <div class="input-group">
+          <label for="analyzeNum">Number</label>
+          <input id="analyzeNum" type="number" placeholder="Enter number" />
+        </div>
+        <button id="analyzeBtn" class="action-btn wide">Analyze</button>
+        <div class="result-card" id="analyzeResult">Result appears here</div>
+        <div class="logic-card" id="analyzeLogic">Logic steps appear here</div>
+      </section>
 
-    <section id="table" class="tab-panel">
-      <h2>Table Generator</h2>
-      <div class="input-group">
-        <label for="tableNum">Number</label>
-        <input id="tableNum" type="number" placeholder="Enter a number" />
-      </div>
-      <button id="tableBtn" class="action-btn wide">Generate Table</button>
-      <div class="result-card" id="tableResult">Table will appear here.</div>
-      <div class="logic-card" id="tableLogic">Logic steps will appear here line by line.</div>
-    </section>
+      <section id="table" class="tab-panel">
+        <h2>Table Generator</h2>
+        <div class="input-group">
+          <label for="tableNum">Number</label>
+          <input id="tableNum" type="number" placeholder="Enter number" />
+        </div>
+        <button id="tableBtn" class="action-btn wide">Generate Table</button>
+        <div class="result-card" id="tableResult">Table appears here</div>
+        <div class="logic-card" id="tableLogic">Logic steps appear here</div>
+      </section>
+    </div>
   </main>
 
-  <div id="loader" class="loader hidden">Loading...</div>
+  <div id="loader" class="loader hidden">Processing...</div>
 
   <script src="script.js"></script>
 </body>
