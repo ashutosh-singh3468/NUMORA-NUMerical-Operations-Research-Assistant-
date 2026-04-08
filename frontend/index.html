@@ -43,10 +43,27 @@
       </section>
 
       <section id="analyzer" class="tab-panel">
-        <h2>Number Analyzer</h2>
+        <h2>Number & String Analyzer</h2>
+        <div class="grid-2 analyzer-grid">
+          <div class="input-group">
+            <label for="analyzerType">Analyzer Type</label>
+            <select id="analyzerType">
+              <option value="number">Number Analysis</option>
+              <option value="string">String Analysis</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="analyzerOption">Analysis Option</label>
+            <select id="analyzerOption"></select>
+          </div>
+        </div>
         <div class="input-group">
-          <label for="analyzeNum">Number</label>
-          <input id="analyzeNum" type="number" placeholder="Enter number" />
+          <label for="analyzerInput">Input Value</label>
+          <input id="analyzerInput" type="text" placeholder="Enter integer or string" />
+        </div>
+        <div class="input-group hidden" id="anagramGroup">
+          <label for="analyzerSecondInput">Second String (for anagram)</label>
+          <input id="analyzerSecondInput" type="text" placeholder="Enter second string" />
         </div>
         <button id="analyzeBtn" class="action-btn wide">Analyze</button>
         <div class="result-card" id="analyzeResult">Result appears here</div>
