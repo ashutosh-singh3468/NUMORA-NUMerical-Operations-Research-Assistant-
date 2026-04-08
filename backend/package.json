@@ -1,0 +1,13 @@
+{
+  "name": "multi-utility-number-analyzer-backend",
+  "version": "1.0.0",
+  "description": "Backend for Multi-Utility Number Analyzer Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
