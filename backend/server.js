@@ -8,18 +8,22 @@ const { spawnSync } = require("child_process");
 const app = express();
 const PORT = 3000;
 const cProgramSource = path.join(__dirname, "..", "c-program", "program.c");
-const cExecutable = path.join(__dirname, "..", "c-program", "program");
+const cExecutable = path.join(__dirname, "..", "c-program", "program.exe");
 
 function ensureCExecutable() {
-  const compile = spawnSync(
-    "gcc",
-    [cProgramSource, "-O2", "-lm", "-o", cExecutable],
-    { encoding: "utf8" }
-  );
+  if (!existsSync(cExecutable)) {
+    const compile = spawnSync(
+      "gcc",
+      [cProgramSource, "-O2", "-lm", "-o", cExecutable],
+      { encoding: "utf8" }
+    );
 
-  if (compile.status !== 0 || !existsSync(cExecutable)) {
-    const errorOutput = (compile.stderr || compile.stdout || "Compilation failed").trim();
-    throw new Error(`Unable to compile analyzer backend binary: ${errorOutput}`);
+    if (compile.status !== 0) {
+      const errorOutput = (compile.stderr || compile.stdout || "Compilation failed").trim();
+      throw new Error(`Unable to compile analyzer backend binary: ${errorOutput}`);
+    }
+  } else {
+    console.log('Using existing C executable:', cExecutable);
   }
 }
 
